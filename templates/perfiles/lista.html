@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calificador de Perfiles</title>
+</head>
+<body>
+    <h1>Perfiles</h1>
+    {% for perfil in perfiles %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <h2>{{ perfil.nombre }}</h2>
+            <p>{{ perfil.descripcion }}</p>
+            <p>Calificación actual: {{ perfil.calificacion }}</p>
+            <form method="post" action="{% url 'calificar_perfil' perfil.id %}">
+                {% csrf_token %}
+                <label>Calificación (1 a 5):</label>
+                <input type="number" name="calificacion" min="1" max="5" required>
+                <button type="submit">Calificar</button>
+            </form>
+        </div>
+    {% endfor %}
+</body>
+</html>
